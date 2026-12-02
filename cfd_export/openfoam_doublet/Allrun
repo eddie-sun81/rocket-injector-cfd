@@ -1,0 +1,6 @@
+#!/bin/sh
+cd "${0%/*}" || exit 1
+blockMesh | tee log.blockMesh
+checkMesh | tee log.checkMesh
+simpleFoam | tee log.simpleFoam
+# optional Fluent mesh export:  foamMeshToFluent

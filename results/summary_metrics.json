@@ -1,0 +1,312 @@
+{
+  "generated_by": "src/run_pipeline.py",
+  "environment": {
+    "python": "3.11.3",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "platform": "macOS-26.6.1-arm64-arm-64bit",
+    "runtime_s": 238.4
+  },
+  "design": {
+    "fluid": {
+      "rho_water": 998.2,
+      "mu_water": 0.001002,
+      "sigma_water": 0.0728,
+      "p_vapor_Pa": 2339.0,
+      "p_ambient_Pa": 101325.0
+    },
+    "targets": {
+      "mdot_kg_s": 0.25,
+      "dp_psi": 60.0,
+      "stiffness_band": [
+        0.15,
+        0.2
+      ]
+    },
+    "stiffness": {
+      "design_dp_over_pc": 0.175,
+      "implied_hotfire_pc_psi": 342.8571428571429,
+      "pc_range_psi": [
+        300.0,
+        400.0
+      ]
+    },
+    "doublet": {
+      "n_pairs": 2,
+      "l_over_d": 4.0,
+      "impingement_full_angle_deg": 60.0,
+      "impingement_dist_over_d": 5.0,
+      "d_orifice": 0.0020176823362401067,
+      "n_orifices": 4,
+      "area_total": 1.278955567099394e-05,
+      "cd_design": 0.6801828143541634,
+      "cd_noncav": 0.7898175591150964,
+      "k_design": 1.239278425116054,
+      "k_onset": 1.6709796038436862,
+      "velocity": 19.58244820253129,
+      "re_d": 39361.317116641476,
+      "we_d": 10608.9634001,
+      "smd": 0.00027547555264542325,
+      "land_length": 0.008070729344960427,
+      "plate_thickness": 0.01,
+      "plate_material": "Brass C360 (Sy=124 MPa, annealed, conservative)"
+    },
+    "pintle": {
+      "r_post": 0.004,
+      "l_over_dh": 4.0,
+      "d_air_bore": 0.003,
+      "p_air_psig": 60.0,
+      "gap": 0.0004800716523262003,
+      "r_outer": 0.0044800716523262,
+      "d_hyd": 0.0009601433046524006,
+      "area_total": 1.278955567099859e-05,
+      "cd_design": 0.6801828143541634,
+      "cd_noncav": 0.7863417267151248,
+      "k_design": 1.239278425116054,
+      "k_onset": 1.6563046578502794,
+      "velocity": 19.58244820252417,
+      "re_dh": 18730.651705190994,
+      "we_dh": 5048.428583105172,
+      "smd": 0.0001679082003564188,
+      "land_length": 0.0038405732186096025,
+      "air_mdot": 0.006874402607288652,
+      "air_velocity": 313.3264943845849,
+      "glr": 0.027497610429154606,
+      "momentum_flux_ratio": 3.238402396281589,
+      "plate_thickness": 0.01,
+      "plate_material": "Aluminum 6061-T6 (Sy=276 MPa)"
+    },
+    "structure": {
+      "material_manifold": "Aluminum 6061-T6",
+      "yield_strength_MPa": 276.0,
+      "ultimate_strength_MPa": 310.0,
+      "manifold_bore_mm": 40.0,
+      "manifold_wall_mm": 5.999999999999998,
+      "MEOP_psi": 100.0,
+      "proof_pressure_psi": 150.00000000000003,
+      "hoop_stress_proof_MPa": 4.031934156222158,
+      "axial_stress_proof_MPa": 1.4988602811234786,
+      "sf_hoop_yield_at_proof": 68.45349881869265,
+      "sf_axial_yield_at_proof": 184.1399118222832,
+      "sf_hoop_ultimate_at_MEOP": 115.32926431410175,
+      "plate_bending_stress_proof_MPa": 7.128193090842788,
+      "sf_plate_brass_yield_at_proof": 17.39571282928576,
+      "sf_plate_al_yield_at_proof": 38.71948984582959,
+      "min_safety_factor": 17.39571282928576
+    },
+    "oring": {
+      "designation": "AS568-224 (70A elastomer)",
+      "cross_section_in": 0.139,
+      "ring_id_in": 1.859,
+      "gland_depth_in": 0.11,
+      "gland_width_in": 0.19,
+      "squeeze_nominal_pct": 20.863309352517987,
+      "squeeze_min_pct": 17.037037037037038,
+      "squeeze_max_pct": 24.475524475524477,
+      "fill_nominal_pct": 72.60611442584737,
+      "fill_max_pct": 79.10070450804976,
+      "groove_inner_radius_mm": 23.6093,
+      "groove_outer_radius_mm": 28.4353
+    },
+    "cavitation": {
+      "cc_sharp_edge": 0.611,
+      "dp_onset_ambient_discharge_psi_doublet": 21.396634748241667,
+      "dp_onset_ambient_discharge_psi_pintle": 21.875062648478703,
+      "design_point_cavitating_doublet": true,
+      "design_point_cavitating_pintle": true
+    }
+  },
+  "solver": {
+    "theta_upwind_blend": 0.2,
+    "grid_cells_per_ref": {
+      "doublet": 28,
+      "pintle": 24
+    },
+    "finish_design_case": "machined",
+    "ks_over_Ra": 5.0,
+    "per_element": {
+      "doublet": {
+        "reamed": {
+          "ra_um": 0.8,
+          "ks_over_d": 0.001982472626218201,
+          "re_d_60psi": 45429.41177446781,
+          "cd_60psi": 0.781273011514053,
+          "cc_60psi": 0.8622448979591835,
+          "cp_min_wall_60psi": -1.1122790021000726,
+          "pressure_recovery_60psi": 0.4057401748268192,
+          "x_vc_over_ref_60psi": 0.2142857142857144,
+          "mdot_60psi_single_phase_kg_s": 0.28715552459814625,
+          "cd_penalty_vs_reamed_60psi_pct": 0.0,
+          "cd_penalty_vs_reamed_min_pct": 0.0,
+          "cd_penalty_vs_reamed_max_pct": 0.0,
+          "cd_analytic_rough_60psi": 0.784985657968496,
+          "cd_solver_vs_analytic_pct": -0.47295723390042843,
+          "dp_onset_solver_psi": 21.146349656134618
+        },
+        "machined": {
+          "ra_um": 1.6,
+          "ks_over_d": 0.003964945252436402,
+          "re_d_60psi": 45209.47181711841,
+          "cd_60psi": 0.777465375886465,
+          "cc_60psi": 0.8622448979591835,
+          "cp_min_wall_60psi": -1.1021467982427477,
+          "pressure_recovery_60psi": 0.40100082761044903,
+          "x_vc_over_ref_60psi": 0.2142857142857144,
+          "mdot_60psi_single_phase_kg_s": 0.2857560348039196,
+          "cd_penalty_vs_reamed_60psi_pct": 0.4873630051816402,
+          "cd_penalty_vs_reamed_min_pct": 0.4203364080358152,
+          "cd_penalty_vs_reamed_max_pct": 0.5057360568717417,
+          "cd_analytic_rough_60psi": 0.7812516673883149,
+          "cd_solver_vs_analytic_pct": -0.4846442778813187,
+          "dp_onset_solver_psi": 21.550295747925727
+        },
+        "dmls": {
+          "ra_um": 15.0,
+          "ks_over_d": 0.03717136174159127,
+          "re_d_60psi": 43504.1083914213,
+          "cd_60psi": 0.7495872985283772,
+          "cc_60psi": 0.8622448979591835,
+          "cp_min_wall_60psi": -1.019615452926202,
+          "pressure_recovery_60psi": 0.36413282967426003,
+          "x_vc_over_ref_60psi": 0.2142857142857144,
+          "mdot_60psi_single_phase_kg_s": 0.2755094963844808,
+          "cd_penalty_vs_reamed_60psi_pct": 4.055651804005245,
+          "cd_penalty_vs_reamed_min_pct": 3.9591323564126535,
+          "cd_penalty_vs_reamed_max_pct": 4.094891880619034,
+          "cd_analytic_rough_60psi": 0.7519471324658308,
+          "cd_solver_vs_analytic_pct": -0.31382976748843827,
+          "dp_onset_solver_psi": 25.059589072049235
+        }
+      },
+      "pintle": {
+        "reamed": {
+          "ra_um": 0.8,
+          "ks_over_d": 0.004166044777501328,
+          "re_d_60psi": 22172.054353846157,
+          "cd_60psi": 0.8052281343311003,
+          "cc_60psi": 0.8729360301372465,
+          "cp_min_wall_60psi": -0.8575286827778554,
+          "pressure_recovery_60psi": 0.3587057654467942,
+          "x_vc_over_ref_60psi": 0.20833333333333304,
+          "mdot_60psi_single_phase_kg_s": 0.2959601879591595,
+          "cd_penalty_vs_reamed_60psi_pct": 0.0,
+          "cd_penalty_vs_reamed_min_pct": 0.0,
+          "cd_penalty_vs_reamed_max_pct": 0.0,
+          "cd_analytic_rough_60psi": 0.7800025787818313,
+          "cd_solver_vs_analytic_pct": 3.2340348910980588,
+          "dp_onset_solver_psi": 25.820714490960896
+        },
+        "machined": {
+          "ra_um": 1.6,
+          "ks_over_d": 0.008332089555002656,
+          "re_d_60psi": 21992.186622986457,
+          "cd_60psi": 0.7986607129153754,
+          "cc_60psi": 0.8729360301372465,
+          "cp_min_wall_60psi": -0.8470543173325709,
+          "pressure_recovery_60psi": 0.3519531067795979,
+          "x_vc_over_ref_60psi": 0.20833333333333304,
+          "mdot_60psi_single_phase_kg_s": 0.293546343740689,
+          "cd_penalty_vs_reamed_60psi_pct": 0.8155976096364759,
+          "cd_penalty_vs_reamed_min_pct": 0.76698917426129,
+          "cd_penalty_vs_reamed_max_pct": 0.8469007426956221,
+          "cd_analytic_rough_60psi": 0.7747211772289649,
+          "cd_solver_vs_analytic_pct": 3.0900840702506427,
+          "dp_onset_solver_psi": 26.571672353096993
+        },
+        "dmls": {
+          "ra_um": 15.0,
+          "ks_over_d": 0.07811333957814989,
+          "re_d_60psi": 20584.341467073722,
+          "cd_60psi": 0.7475021259898531,
+          "cc_60psi": 0.8729360301372465,
+          "cp_min_wall_60psi": -0.7281386191972463,
+          "pressure_recovery_60psi": 0.28928075525674435,
+          "x_vc_over_ref_60psi": 0.25,
+          "mdot_60psi_single_phase_kg_s": 0.27474309487658904,
+          "cd_penalty_vs_reamed_60psi_pct": 7.168901070402855,
+          "cd_penalty_vs_reamed_min_pct": 7.072929859380683,
+          "cd_penalty_vs_reamed_max_pct": 7.227155387312556,
+          "cd_analytic_rough_60psi": 0.7309257566930353,
+          "cd_solver_vs_analytic_pct": 2.267859511725945,
+          "dp_onset_solver_psi": 35.28709134842452
+        }
+      }
+    },
+    "dmls_ra_band_analytical_penalty": {
+      "doublet": {
+        "ra_12.0um_penalty_pct": 3.5945992376622438,
+        "ra_15.0um_penalty_pct": 4.20455893404601,
+        "ra_18.0um_penalty_pct": 4.764712794185188
+      },
+      "pintle": {
+        "ra_12.0um_penalty_pct": 5.310644982415935,
+        "ra_15.0um_penalty_pct": 6.263566741460547,
+        "ra_18.0um_penalty_pct": 7.150494354128778
+      }
+    },
+    "grid_study": {
+      "doublet": {
+        "levels": [
+          {
+            "cells_per_ref": 20,
+            "cd": 0.7846883509984545,
+            "cc": 0.9025000000000001
+          },
+          {
+            "cells_per_ref": 28,
+            "cd": 0.780682374166175,
+            "cc": 0.8622448979591835
+          },
+          {
+            "cells_per_ref": 40,
+            "cd": 0.779397715443719,
+            "cc": 0.855625
+          }
+        ],
+        "cd_change_finest_two_pct": 0.16482710906133574
+      },
+      "pintle": {
+        "levels": [
+          {
+            "cells_per_ref": 16,
+            "cd": 0.807898468050173,
+            "cc": 0.9341829055777175
+          },
+          {
+            "cells_per_ref": 24,
+            "cd": 0.804628591153586,
+            "cc": 0.8729360301372465
+          },
+          {
+            "cells_per_ref": 32,
+            "cd": 0.8025451006182025,
+            "cc": 0.8719040452058696
+          }
+        ],
+        "cd_change_finest_two_pct": 0.25961039869018737
+      }
+    },
+    "all_cases_converged": true,
+    "max_mass_imbalance": 4.240739575284689e-16,
+    "n_cases": 42
+  },
+  "headline": {
+    "doublet_d_orifice_mm": 2.0176823362401066,
+    "doublet_n_orifices": 4,
+    "pintle_gap_mm": 0.4800716523262003,
+    "pintle_r_post_mm": 4.0,
+    "design_mdot_kg_s": 0.25,
+    "analytic_mdot_60psi_cavitation_limited_kg_s": {
+      "doublet": 0.25000000000000006,
+      "pintle": 0.2500000000000909
+    },
+    "solver_mdot_60psi_single_phase_kg_s": {
+      "doublet": 0.2857560348039196,
+      "pintle": 0.293546343740689
+    },
+    "solver_cd_60psi_machined": {
+      "doublet": 0.777465375886465,
+      "pintle": 0.7986607129153754
+    }
+  }
+}
